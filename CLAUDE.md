@@ -23,6 +23,7 @@ All content lives in `data/*.yaml`. No CMS, no API keys. To update content, edit
 - `data/landing.yaml` — hero section (name, title, links)
 - `data/about.yaml` — about section
 - `data/experience.yaml` — experience section
+- `data/products.yaml` — products section
 - `data/projects.yaml` — projects section
 - `data/contact.yaml` — contact section
 
@@ -46,6 +47,7 @@ layouts/
     ├── hero.html
     ├── about.html
     ├── experience.html
+    ├── products.html
     ├── projects.html
     └── contact.html
 ```
