@@ -14,6 +14,54 @@
       <a class="project-name" href="{{ .titleLink }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
     </div>
     <div class="prose">{{ $.RenderString .description }}</div>
+    {{/* Every image in assets/img/products/<svgIconKey>/, in filename order. "01-trip-overview.png" is described as "Trip overview" */}}
+    {{ $product := . }}
+    {{ with resources.Match (printf "img/products/%s/*.{png,jpg,jpeg,webp}" .svgIconKey) }}
+    {{ $id := printf "%s-lightbox" $product.svgIconKey }}
+    {{ $shots := slice }}
+    {{ range . }}
+      {{ $thumb := . }}
+      {{ if gt .Height 560 }}{{ $thumb = .Resize "x560 webp q85" }}{{ end }}
+      {{ $shots = $shots | append (dict
+        "label" (path.BaseName .Name | replaceRE `^\d+-` "" | humanize)
+        "thumb" $thumb
+        "full" (.Resize (printf "%dx webp q90" .Width))) }}
+    {{ end }}
+    <div class="shots" role="group" aria-label="{{ $product.name }} screenshots" tabindex="0">
+      {{ range $shots }}
+        <button class="shot" type="button" data-lightbox="{{ $id }}" aria-haspopup="dialog" aria-label="Enlarge screenshot: {{ .label }}">
+          <img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="" loading="lazy">
+        </button>
+      {{ end }}
+    </div>
+    <dialog class="lightbox" id="{{ $id }}" aria-label="{{ $product.name }} screenshots">
+      <button class="lightbox-button lightbox-close" type="button" aria-label="Close">
+        {{- with resources.Get "svg/times-solid.svg" }}{{ .Content | safeHTML }}{{ end -}}
+      </button>
+      <div class="lightbox-track" tabindex="-1">
+        {{ range $shots }}
+          <div class="lightbox-slide">
+            <img src="{{ .full.RelPermalink }}" width="{{ .full.Width }}" height="{{ .full.Height }}" alt="{{ .label }}" loading="lazy">
+          </div>
+        {{ end }}
+      </div>
+      {{ if gt (len $shots) 1 }}
+        <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous screenshot">
+          {{- with resources.Get "svg/chevron-left.svg" }}{{ .Content | safeHTML }}{{ end -}}
+        </button>
+        <button class="lightbox-button lightbox-next" type="button" aria-label="Next screenshot">
+          {{- with resources.Get "svg/chevron-right.svg" }}{{ .Content | safeHTML }}{{ end -}}
+        </button>
+        <div class="lightbox-previews">
+          {{ range $shots }}
+            <button class="lightbox-preview" type="button" aria-label="Show screenshot: {{ .label }}">
+              <img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="" loading="lazy">
+            </button>
+          {{ end }}
+        </div>
+      {{ end }}
+    </dialog>
+    {{ end }}
     <div class="tags">
       {{ range .tags }}
         <span>{{ . }}</span>
