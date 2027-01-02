@@ -14,6 +14,27 @@
       <a class="project-name" href="{{ .titleLink }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
     </div>
     <div class="prose">{{ $.RenderString .description }}</div>
+    {{/* Every image in assets/img/products/<svgIconKey>/, in filename order. "01-trip-overview.png" is described as "Trip overview" */}}
+    {{ $product := . }}
+    {{ with resources.Match (printf "img/products/%s/*.{png,jpg,jpeg,webp}" .svgIconKey) }}
+    <div class="shots" role="group" aria-label="{{ $product.name }} screenshots" tabindex="0">
+      {{ range $i, $img := . }}
+        {{ $id := printf "%s-shot-%d" $product.svgIconKey $i }}
+        {{ $label := path.BaseName $img.Name | replaceRE `^\d+-` "" | humanize }}
+        {{ $thumb := $img }}
+        {{ if gt $img.Height 560 }}{{ $thumb = $img.Resize "x560 webp q85" }}{{ end }}
+        {{ $full := $img.Resize (printf "%dx webp q90" $img.Width) }}
+        <button class="shot" type="button" popovertarget="{{ $id }}" aria-label="Enlarge screenshot: {{ $label }}">
+          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy">
+        </button>
+        <div class="shot-full" id="{{ $id }}" popover>
+          <button type="button" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close screenshot">
+            <img src="{{ $full.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $label }}" loading="lazy">
+          </button>
+        </div>
+      {{ end }}
+    </div>
+    {{ end }}
     <div class="tags">
       {{ range .tags }}
         <span>{{ . }}</span>

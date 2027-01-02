@@ -503,6 +503,62 @@ a {
   height: 44px;
 }
 
+/* Fixed-height strip, so phone and desktop screenshots can sit together */
+.shots {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dot-past) transparent;
+}
+
+.shot,
+.shot-full button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.shot {
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: auto;
+  height: 280px;
+  border: 1px solid var(--color-dot-past);
+  border-radius: 15px;
+}
+
+.shot-full {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.shot-full button {
+  cursor: zoom-out;
+}
+
+.shot-full img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 15px;
+}
+
+.shot-full::backdrop {
+  background: #000000B3;
+}
+
 /* =====================
    404
    ===================== */
