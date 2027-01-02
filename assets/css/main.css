@@ -514,16 +514,12 @@ a {
   scrollbar-color: var(--color-dot-past) transparent;
 }
 
-.shot,
-.shot-full button {
+.shot {
   display: block;
+  flex-shrink: 0;
   padding: 0;
   border: none;
   background: none;
-}
-
-.shot {
-  flex-shrink: 0;
   cursor: zoom-in;
 }
 
@@ -535,28 +531,54 @@ a {
   border-radius: 15px;
 }
 
-.shot-full {
+.lightbox {
   margin: auto;
   padding: 0;
   border: none;
   background: none;
+  max-width: none;
+  max-height: none;
 }
 
-.shot-full button {
-  cursor: zoom-out;
+.lightbox::backdrop {
+  background: #000000D9;
 }
 
-.shot-full img {
+/* The vertical allowance keeps tall screenshots clear of the close button */
+.lightbox img {
   display: block;
   width: auto;
   height: auto;
-  max-width: 92vw;
-  max-height: 92vh;
+  max-width: min(90vw, 960px);
+  max-height: min(100vh - 144px, 760px);
   border-radius: 15px;
 }
 
-.shot-full::backdrop {
-  background: #000000B3;
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #F5F0E3;
+  color: #3A3028;
+  cursor: pointer;
+}
+
+.lightbox-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Stop the page scrolling behind */
+html:has(.lightbox[open]) {
+  overflow: hidden;
 }
 
 /* =====================

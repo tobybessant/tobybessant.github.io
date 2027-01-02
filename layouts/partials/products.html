@@ -24,14 +24,15 @@
         {{ $thumb := $img }}
         {{ if gt $img.Height 560 }}{{ $thumb = $img.Resize "x560 webp q85" }}{{ end }}
         {{ $full := $img.Resize (printf "%dx webp q90" $img.Width) }}
-        <button class="shot" type="button" popovertarget="{{ $id }}" aria-label="Enlarge screenshot: {{ $label }}">
+        <button class="shot" type="button" data-lightbox="{{ $id }}" aria-haspopup="dialog" aria-label="Enlarge screenshot: {{ $label }}">
           <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy">
         </button>
-        <div class="shot-full" id="{{ $id }}" popover>
-          <button type="button" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close screenshot">
-            <img src="{{ $full.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $label }}" loading="lazy">
+        <dialog class="lightbox" id="{{ $id }}" aria-label="{{ $label }}">
+          <button class="lightbox-close" type="button" aria-label="Close">
+            {{- with resources.Get "svg/times-solid.svg" }}{{ .Content | safeHTML }}{{ end -}}
           </button>
-        </div>
+          <img src="{{ $full.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ $label }}" loading="lazy">
+        </dialog>
       {{ end }}
     </div>
     {{ end }}
