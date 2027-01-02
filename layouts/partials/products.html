@@ -1,0 +1,25 @@
+{{ $p := hugo.Data.products }}
+{{ if $p.enabled }}
+<section class="section">
+  <span id="products" class="section-anchor"></span>
+  <h2 class="section-heading">{{ $p.heading }}</h2>
+  {{ if $p.subheading }}<span class="subheading">{{ $p.subheading }}</span>{{ end }}
+
+  {{ range $p.entries }}
+  <div class="project-entry">
+    <div class="project-heading product-heading">
+      <span class="product-icon" aria-hidden="true">
+        {{- with resources.Get (printf "svg/%s.svg" .svgIconKey) }}{{ .Content | safeHTML }}{{ end -}}
+      </span>
+      <a class="project-name" href="{{ .titleLink }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+    </div>
+    <div class="prose">{{ $.RenderString .description }}</div>
+    <div class="tags">
+      {{ range .tags }}
+        <span>{{ . }}</span>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,14 @@
+---
+enabled: true
+heading: "Products"
+subheading: ""
+entries:
+  - name: "Waybutler"
+    titleLink: "https://waybutler.app"
+    svgIconKey: "waybutler"
+    description: >-
+      A trip planner that works through the AI assistant you already use. Send it your
+      bookings and half-formed ideas, and it files them into one itinerary you can see,
+      change, and share. I've taken it all the way from an idea to
+      a live production service, currently in private testing.
+    tags: []

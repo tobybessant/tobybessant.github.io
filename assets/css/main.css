@@ -125,6 +125,7 @@ a {
 
 .nav-container {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
 
@@ -486,6 +487,20 @@ a {
   padding: 2px 15px;
   white-space: nowrap;
   font-size: 0.9rem;
+}
+
+/* =====================
+   Products (extends project entry styles)
+   ===================== */
+.product-heading {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.product-icon svg {
+  display: block;
+  width: 44px;
+  height: 44px;
 }
 
 /* =====================
